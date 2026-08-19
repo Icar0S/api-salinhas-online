@@ -1,0 +1,12 @@
+{
+  "name": "@map-registry/viewer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Renderizador de referência em Three.js, biblioteca embutível. Especificação: docs/VIEWER.md. Implementação pendente (Fatia 1 do PLAN.md).",
+  "license": "MIT",
+  "main": "src/index.js",
+  "dependencies": {
+    "@map-registry/schema": "workspace:*",
+    "three": "^0.160.0"
+  }
+}

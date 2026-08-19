@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mapregistry.dev/map.schema.json",
+  "title": "MapRegistryManifest",
+  "description": "Manifesto de um mapa 3D servido pelo Map Registry.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "mapVersion",
+    "name",
+    "author",
+    "license",
+    "assets",
+    "lighting",
+    "spawnPoints",
+    "collision",
+    "budget"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "$ref": "#/$defs/semver", "description": "Versão do formato map.json. Independente de mapVersion." },
+    "mapVersion": { "$ref": "#/$defs/semver", "description": "Versão do conteúdo deste mapa específico." },
+    "id": { "$ref": "#/$defs/slug", "description": "Identificador estável do mapa, usado na URL (/maps/:id)." },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "description": "Identificador SPDX (ex.: 'CC-BY-4.0') ou 'custom'." },
+        "url": { "type": "string", "format": "uri" },
+        "attribution": { "type": "string", "description": "Texto de atribuição exigido pela licença, se houver." }
+      }
+    },
+    "thumbnail": { "$ref": "#/$defs/assetRef" },
+
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+
+    "lighting": { "$ref": "#/$defs/lighting" },
+
+    "spawnPoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/spawnPoint" }
+    },
+
+    "collision": { "$ref": "#/$defs/collision" },
+
+    "zones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/zone" }
+    },
+
+    "interactiveSurfaces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interactiveSurface" }
+    },
+
+    "circuit": { "$ref": "#/$defs/circuit" },
+
+    "budget": { "$ref": "#/$defs/budget" }
+  },
+
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-.]+)?(?:\\+[0-9A-Za-z-.]+)?$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "description": "Referencia o campo id de um item em assets[]."
+    },
+    "vec2": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color3": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0, "maximum": 1 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+
+    "asset": {
+      "type": "object",
+      "required": ["id", "path", "type", "format", "bytes", "hash"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "path": { "type": "string", "description": "Caminho relativo dentro do diretório publicável da versão." },
+        "type": {
+          "enum": [
+            "model",
+            "texture-baked",
+            "texture-lightmap",
+            "texture-generic",
+            "probe-positions",
+            "probe-coefficients",
+            "other"
+          ]
+        },
+        "format": { "enum": ["glb", "webp", "ktx2", "bin", "png", "jpg"] },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "hash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+
+    "lighting": {
+      "type": "object",
+      "required": ["static", "probes"],
+      "additionalProperties": false,
+      "properties": {
+        "static": {
+          "type": "object",
+          "required": ["variants", "lightmap", "sources"],
+          "additionalProperties": false,
+          "properties": {
+            "variants": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "bakedTexture"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "description": "Convenção: 'day' | 'night' | 'neutral', ou um nome custom (ex.: 'storm')." },
+                  "bakedTexture": { "$ref": "#/$defs/assetRef" }
+                }
+              }
+            },
+            "lightmap": { "$ref": "#/$defs/assetRef" },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "channel", "color", "intensity", "position"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "channel": { "enum": ["r", "g", "b"], "description": "Canal do lightmap RGB que esta fonte controla na superfície estática." },
+                  "color": { "$ref": "#/$defs/color3" },
+                  "intensity": { "type": "number", "minimum": 0 },
+                  "position": { "$ref": "#/$defs/vec3", "description": "Posição do Empty que originou esta fonte no bake de SH." },
+                  "radius": { "type": "number", "minimum": 0, "description": "Raio de influência, informativo para debug/edição em runtime." }
+                }
+              }
+            }
+          }
+        },
+        "probes": {
+          "type": "object",
+          "required": ["format", "count", "bounds", "maxSampleDistance", "positions", "variants"],
+          "additionalProperties": false,
+          "properties": {
+            "format": { "const": "sh-l2", "description": "Harmônicos esféricos, ordem L2, 9 coeficientes por canal (27 floats/probe)." },
+            "count": { "type": "integer", "minimum": 1 },
+            "bounds": {
+              "type": "object",
+              "required": ["min", "max"],
+              "additionalProperties": false,
+              "properties": {
+                "min": { "$ref": "#/$defs/vec3" },
+                "max": { "$ref": "#/$defs/vec3" }
+              }
+            },
+            "maxSampleDistance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Maior distância entre um ponto navegável qualquer e o probe mais próximo. Calculado por map-build, verificado por map-lint."
+            },
+            "positions": { "$ref": "#/$defs/assetRef", "description": "Blob binário Float32Array[count*3], compartilhado entre variantes." },
+            "sourceOrder": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "IDs de lighting.static.sources, na ordem em que seus blocos SH aparecem em cada blob de coeficientes."
+            },
+            "variants": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["variantId", "coefficients"],
+                "additionalProperties": false,
+                "properties": {
+                  "variantId": { "type": "string", "description": "Deve corresponder a um id em lighting.static.variants." },
+                  "coefficients": {
+                    "$ref": "#/$defs/assetRef",
+                    "description": "Blob binário Float32Array[count * (1 + sourceOrder.length) * 27], layout [base(27), fonte1(27), fonte2(27), ...] por probe."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "spawnPoint": {
+      "type": "object",
+      "required": ["id", "position", "rotationY"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "position": { "$ref": "#/$defs/vec3" },
+        "rotationY": { "type": "number", "description": "Radianos, em torno do eixo Y." },
+        "group": { "type": "string", "default": "default" },
+        "weight": { "type": "number", "minimum": 0, "default": 1 }
+      }
+    },
+
+    "collision": {
+      "type": "object",
+      "required": ["asset", "navPolygons"],
+      "additionalProperties": false,
+      "properties": {
+        "asset": { "$ref": "#/$defs/assetRef", "description": "Asset GLB que contém os proxies de colisão nomeados por convenção de prefixo." },
+        "navPolygons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["points", "floorY", "ceilingY"],
+            "additionalProperties": false,
+            "properties": {
+              "points": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/vec2" }, "description": "Polígono no plano XZ." },
+              "floorY": { "type": "number" },
+              "ceilingY": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+
+    "zone": {
+      "oneOf": [
+        { "$ref": "#/$defs/zoneSphere" },
+        { "$ref": "#/$defs/zoneBox" }
+      ]
+    },
+    "zoneSphere": {
+      "type": "object",
+      "required": ["id", "type", "shape", "center", "radius"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["proximity-audio", "private-meeting", "silence", "event-trigger"] },
+        "shape": { "const": "sphere" },
+        "center": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "minimum": 0 },
+        "falloff": { "enum": ["linear", "inverse-square", "none"], "default": "linear" },
+        "params": { "type": "object", "description": "Parâmetros específicos do tipo (ex.: eventName para event-trigger)." }
+      }
+    },
+    "zoneBox": {
+      "type": "object",
+      "required": ["id", "type", "shape", "min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["proximity-audio", "private-meeting", "silence", "event-trigger"] },
+        "shape": { "const": "box" },
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" },
+        "falloff": { "enum": ["linear", "inverse-square", "none"], "default": "linear" },
+        "params": { "type": "object", "description": "Parâmetros específicos do tipo (ex.: eventName para event-trigger)." }
+      }
+    },
+
+    "interactiveSurface": {
+      "type": "object",
+      "required": ["id", "type", "position", "normal", "size", "contentTypes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["screen", "whiteboard", "projector"] },
+        "position": { "$ref": "#/$defs/vec3" },
+        "normal": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec2" },
+        "suggestedResolution": { "$ref": "#/$defs/vec2" },
+        "contentTypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["screen-share", "video", "image", "whiteboard-canvas"] }
+        }
+      }
+    },
+
+    "circuit": {
+      "type": "object",
+      "required": ["spline", "startLine", "checkpoints", "trafficDirection"],
+      "additionalProperties": false,
+      "properties": {
+        "spline": {
+          "type": "object",
+          "required": ["points", "closed"],
+          "additionalProperties": false,
+          "properties": {
+            "points": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/vec3" } },
+            "closed": { "type": "boolean" }
+          }
+        },
+        "startLine": {
+          "type": "object",
+          "required": ["position", "width", "orientation"],
+          "additionalProperties": false,
+          "properties": {
+            "position": { "$ref": "#/$defs/vec3" },
+            "width": { "type": "number", "minimum": 0 },
+            "orientation": { "type": "number", "description": "Radianos." }
+          }
+        },
+        "checkpoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "position", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "position": { "$ref": "#/$defs/vec3" },
+              "order": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "trafficDirection": { "enum": ["clockwise", "counterclockwise"] },
+        "respawnPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["position", "afterCheckpoint"],
+            "additionalProperties": false,
+            "properties": {
+              "position": { "$ref": "#/$defs/vec3" },
+              "afterCheckpoint": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "budget": {
+      "type": "object",
+      "required": ["triangles", "drawCalls", "textureMemoryBytes", "probeCount", "probeDataBytes"],
+      "additionalProperties": false,
+      "properties": {
+        "triangles": { "type": "integer", "minimum": 0 },
+        "drawCalls": { "type": "integer", "minimum": 0 },
+        "textureMemoryBytes": { "type": "integer", "minimum": 0 },
+        "probeCount": { "type": "integer", "minimum": 0 },
+        "probeDataBytes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

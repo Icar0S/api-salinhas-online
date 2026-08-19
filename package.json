@@ -1,0 +1,14 @@
+{
+  "name": "map-registry",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Registry de mapas 3D prontos para salinhaonline.com.br",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "validate": "pnpm --filter @map-registry/schema run validate"
+  }
+}

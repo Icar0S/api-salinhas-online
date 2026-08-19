@@ -1,0 +1,19 @@
+{
+  "name": "@map-registry/schema",
+  "private": true,
+  "version": "0.1.0",
+  "description": "JSON Schema formal do map.json e exemplos de referência.",
+  "license": "MIT",
+  "main": "map.schema.json",
+  "files": [
+    "map.schema.json",
+    "examples"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

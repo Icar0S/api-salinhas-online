@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "0.1.0",
+  "id": "office-cubebox",
+  "name": "Escritorio - Cubo de teste",
+  "description": "Mapa minimo para validar o caminho Blender -> build -> lint -> API -> viewer. Uma sala cubica com uma janela, um bake e uma duzia de probes.",
+  "tags": ["office", "prototype"],
+  "author": { "name": "Icaro Santos" },
+  "license": { "type": "CC0-1.0" },
+  "thumbnail": "thumb",
+
+  "assets": [
+    { "id": "room", "path": "room.glb", "type": "model", "format": "glb", "bytes": 184320, "hash": "3f2a15ffae6a49f11a1b82bfd473cbb843286459695d89d6b6127a795897a1af" },
+    { "id": "room-day", "path": "room-day.webp", "type": "texture-baked", "format": "webp", "bytes": 262144, "hash": "da86d2a6d40fb092bdd9c9cf615810465ee8c3b819efc862578ff4cf0ff596bf" },
+    { "id": "room-night", "path": "room-night.webp", "type": "texture-baked", "format": "webp", "bytes": 245760, "hash": "c62e1c82f0cce58560da232765e1c9a04038b580ece132bc623a72203b721847" },
+    { "id": "lightmap", "path": "lightmap.webp", "type": "texture-lightmap", "format": "webp", "bytes": 131072, "hash": "e683dbf690a281dbf2943cd4c3430d45ff08d2124dfa4a9d80bdd9b8c2bfa4a2" },
+    { "id": "thumb", "path": "thumb.webp", "type": "texture-generic", "format": "webp", "bytes": 18432, "hash": "d847a0ce8f037a38f734f68343f66e9c7a75096d296a86d1db22adab5a9f6a52" },
+    { "id": "probe-positions", "path": "probes/positions.bin", "type": "probe-positions", "format": "bin", "bytes": 144, "hash": "d7348253ac916ed3b57c82d69fb4c77824a312f6f8f1e07c9ad559821d36efd9" },
+    { "id": "probe-coeffs-day", "path": "probes/coeffs-day.bin", "type": "probe-coefficients", "format": "bin", "bytes": 1296, "hash": "9e34f2c4313f085d261b3bd05ae12d401cdf8f822603349601c4a65febc8e501" },
+    { "id": "probe-coeffs-night", "path": "probes/coeffs-night.bin", "type": "probe-coefficients", "format": "bin", "bytes": 1296, "hash": "16ab599f831dca203aabb58a644d6d2366308de43506209fa511748a6f1f19e9" }
+  ],
+
+  "lighting": {
+    "static": {
+      "variants": [
+        { "id": "day", "bakedTexture": "room-day" },
+        { "id": "night", "bakedTexture": "room-night" }
+      ],
+      "lightmap": "lightmap",
+      "sources": [
+        {
+          "id": "ceiling-lamp",
+          "channel": "r",
+          "color": [1.0, 0.92, 0.78],
+          "intensity": 1.4,
+          "position": [0, 2.3, 0],
+          "radius": 3.0
+        }
+      ]
+    },
+    "probes": {
+      "format": "sh-l2",
+      "count": 12,
+      "bounds": { "min": [-2.5, 0.1, -2.5], "max": [2.5, 2.2, 2.5] },
+      "maxSampleDistance": 1.6,
+      "positions": "probe-positions",
+      "sourceOrder": ["ceiling-lamp"],
+      "variants": [
+        { "variantId": "day", "coefficients": "probe-coeffs-day" },
+        { "variantId": "night", "coefficients": "probe-coeffs-night" }
+      ]
+    }
+  },
+
+  "spawnPoints": [
+    { "id": "main-entrance", "position": [0, 0, 2.2], "rotationY": 3.14159, "group": "default", "weight": 1 }
+  ],
+
+  "collision": {
+    "asset": "room",
+    "navPolygons": [
+      {
+        "points": [[-2.3, -2.3], [2.3, -2.3], [2.3, 2.3], [-2.3, 2.3]],
+        "floorY": 0.0,
+        "ceilingY": 2.2
+      }
+    ]
+  },
+
+  "zones": [
+    {
+      "id": "room-ambient",
+      "type": "proximity-audio",
+      "shape": "sphere",
+      "center": [0, 1.0, 0],
+      "radius": 4.0,
+      "falloff": "linear"
+    }
+  ],
+
+  "budget": {
+    "triangles": 3840,
+    "drawCalls": 4,
+    "textureMemoryBytes": 655360,
+    "probeCount": 12,
+    "probeDataBytes": 2592
+  }
+}

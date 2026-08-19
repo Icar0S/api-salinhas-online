@@ -1,0 +1,14 @@
+{
+  "name": "@map-registry/cli",
+  "private": true,
+  "version": "0.1.0",
+  "description": "map-build e map-lint. Especificação: docs/PIPELINE.md. Implementação pendente (Fatia 1 do PLAN.md).",
+  "license": "MIT",
+  "bin": {
+    "map-build": "./bin/map-build.js",
+    "map-lint": "./bin/map-lint.js"
+  },
+  "dependencies": {
+    "@map-registry/schema": "workspace:*"
+  }
+}
