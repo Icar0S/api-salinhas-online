@@ -18,17 +18,22 @@ PLAN.md             Plano de fatias verticais e riscos
 
 ## Status
 
-Projeto em Fase 0/1 (desenho fechado, formato especificado). Nada além da validação de schema roda de
-verdade ainda — `apps/api`, `packages/cli` e `packages/viewer` são esqueletos de workspace
-(`package.json` + descrição do que vão fazer), sem implementação. O plano de implementação está em
-[`PLAN.md`](PLAN.md), começando pela Fatia 1.
+Fatia 1 do [`PLAN.md`](PLAN.md) rodando de ponta a ponta: Blender → build → API → viewer, com um mapa
+sintético (sala cúbica, ver abaixo) atravessando o caminho inteiro e renderizando no navegador.
 
 | Pacote | O que faz hoje |
 |---|---|
 | `packages/schema` | **Funciona.** Schema formal + `pnpm run validate` valida os exemplos contra ele. |
-| `packages/cli` | Esqueleto. `map-build`/`map-lint` ainda não implementados — ver [`docs/PIPELINE.md`](docs/PIPELINE.md). |
-| `packages/viewer` | Esqueleto. Renderizador ainda não implementado — ver [`docs/VIEWER.md`](docs/VIEWER.md). |
-| `apps/api` | Esqueleto. Rotas ainda não implementadas — ver [`docs/API.md`](docs/API.md). |
+| `packages/cli` | **Parcial.** `dev-fixture.mjs` gera conteúdo publicável sem Blender (ver nota abaixo). `map-build`/`map-lint` de verdade ainda não existem — ver [`docs/PIPELINE.md`](docs/PIPELINE.md). |
+| `packages/viewer` | **Funciona.** Carrega manifesto por URL, material assado (dia/noite + lightmap por canal), probes de SH com k-NN, objeto dinâmico iluminado via `onBeforeCompile`, overlay de debug, HUD. Câmera é orbit, não primeira/terceira pessoa com colisão ainda — ver [`docs/VIEWER.md`](docs/VIEWER.md). |
+| `apps/api` | **Funciona.** `GET /maps`, `/maps/:id`, `/maps/:id/:version`, assets estáticos com cache imutável — ver [`docs/API.md`](docs/API.md). |
+
+**Sobre o conteúdo em `content/`:** não há Blender disponível neste ambiente de desenvolvimento, então
+`packages/cli/scripts/dev-fixture.mjs` gera uma sala cúbica sem ele — geometria feita à mão (GLB
+construído byte a byte) e coeficientes de SH calculados analiticamente (harmônicos esféricos reais
+avaliados na direção da luz + termo ambiente uniforme), **não renderizados no Cycles**. O formato do
+manifesto e o layout binário dos probes são exatamente os que o pipeline real vai produzir — API e
+viewer não mudam quando isso virar bake de verdade. Ver o cabeçalho do script para detalhes.
 
 ## Como rodar localmente
 
@@ -37,13 +42,14 @@ Pré-requisitos: Node ≥ 20, [pnpm](https://pnpm.io) 9.
 ```sh
 pnpm install       # instala as dependências de todo o workspace
 pnpm run validate  # valida os exemplos em packages/schema/examples contra map.schema.json
+pnpm run fixture   # (re)gera content/office-cubebox/0.1.0 — só precisa rodar de novo se mexer no gerador
+pnpm run dev       # sobe a API (porta 4000) e a demo do viewer (porta 5173) juntas
 ```
 
-`pnpm run validate` é o único jeito real de checar o andamento do projeto agora — confirma que o schema
-compila e que os manifestos de exemplo (a Fatia 1 do plano) continuam válidos conforme o formato evolui.
-Assim que `map-lint` existir (Fatia 1/2), este comando passa a rodar o linter completo em vez de só a
-validação de schema; assim que `apps/api` e `packages/viewer` tiverem implementação, este README ganha
-seções próprias de "subir a API localmente" e "abrir a demo do viewer".
+Com `pnpm run dev` rodando, abra **http://localhost:5173** — a sala carrega com um cubo dinâmico se
+movendo, iluminado pelos probes de SH. Teclas na demo: `N` alterna dia/noite, `P` liga/desliga o overlay
+de debug (probes coloridos pela irradiância + spawn points). `pnpm run validate` continua sendo o jeito
+rápido de checar só o schema sem subir servidor nenhum.
 
 ## Documentação
 

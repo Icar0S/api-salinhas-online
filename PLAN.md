@@ -3,7 +3,14 @@
 Cada fatia entrega algo demonstrável ponta a ponta. Estimativas em dias-dev de uma pessoa; fatias de
 conteúdo (Blender) marcadas separadamente porque não competem pelo mesmo tempo que dev de ferramenta.
 
-## Fatia 1 — Cubo com janela (6–8 dias-dev)
+## Fatia 1 — Cubo com janela (6–8 dias-dev) — ✅ rodando de ponta a ponta
+
+Status real: API + viewer funcionando contra conteúdo gerado por `packages/cli/scripts/dev-fixture.mjs`
+em vez de Blender de verdade (sem Blender disponível neste ambiente — ver README.md). Isso cobre o
+caminho build→lint(parcial)→API→viewer e a matemática de SH (geração + amostragem + shader), mas **não**
+valida os problemas que só aparecem com Blender real: `flipY`, encoding sRGB de imagem exportada,
+escala/eixos, UV de verdade. Esse pedaço da Fatia 1 continua pendente — é o próximo passo quando houver
+um ambiente com Blender.
 
 O caminho mais fino possível, deliberadamente feio: uma sala cúbica, um bake (variante única ou
 day+night pra validar múltiplas variantes cedo), um spawn point, uma dúzia de probes. Atravessa Blender

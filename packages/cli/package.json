@@ -8,7 +8,13 @@
     "map-build": "./bin/map-build.js",
     "map-lint": "./bin/map-lint.js"
   },
+  "scripts": {
+    "dev-fixture": "node scripts/dev-fixture.mjs"
+  },
   "dependencies": {
     "@map-registry/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
   }
 }

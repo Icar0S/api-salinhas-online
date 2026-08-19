@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "0.1.0",
+  "id": "office-cubebox",
+  "name": "Escritorio - Cubo de teste",
+  "description": "Fatia 1 do PLAN.md: sala cubica gerada sem Blender (geometria a mao, SH calculado analiticamente, nao renderizado). Ver packages/cli/scripts/dev-fixture.mjs.",
+  "tags": [
+    "office",
+    "prototype",
+    "dev-fixture"
+  ],
+  "author": {
+    "name": "Icaro Santos"
+  },
+  "license": {
+    "type": "CC0-1.0",
+    "attribution": "Conteudo sintetico gerado por script, sem autoria artistica."
+  },
+  "thumbnail": "thumb",
+  "assets": [
+    {
+      "id": "room",
+      "path": "room.glb",
+      "type": "model",
+      "format": "glb",
+      "bytes": 1724,
+      "hash": "9aa21f669e66604b4083e86476652b3d189917adc85aec35ae5cb4fc796d2202"
+    },
+    {
+      "id": "room-day",
+      "path": "room-day.png",
+      "type": "texture-baked",
+      "format": "png",
+      "bytes": 963,
+      "hash": "a519f2e857cbab6d9612e335798c23e6672bb09d29f74064bf51a7eb3e3ebf8c"
+    },
+    {
+      "id": "room-night",
+      "path": "room-night.png",
+      "type": "texture-baked",
+      "format": "png",
+      "bytes": 944,
+      "hash": "45a385ab94b7e1b07693c475119cf50ef3b41617c87321b183d67b455e89c366"
+    },
+    {
+      "id": "lightmap",
+      "path": "lightmap.png",
+      "type": "texture-lightmap",
+      "format": "png",
+      "bytes": 18169,
+      "hash": "88578a5a927d458de2a9c7254d18cabbc2b41b1ebb44094f896ff2c47d4dc859"
+    },
+    {
+      "id": "thumb",
+      "path": "thumb.png",
+      "type": "texture-generic",
+      "format": "png",
+      "bytes": 367,
+      "hash": "8246245f04aa52fe8fe4f3f4d13ab7a0243bc6aa03c292276021fda2c7c22e97"
+    },
+    {
+      "id": "probe-positions",
+      "path": "probes/positions.bin",
+      "type": "probe-positions",
+      "format": "bin",
+      "bytes": 216,
+      "hash": "39d98c477a18bb94403bf312c8cd8e462d68a97a9acd70c77ab9f732cd57aea0"
+    },
+    {
+      "id": "probe-coeffs-day",
+      "path": "probes/coeffs-day.bin",
+      "type": "probe-coefficients",
+      "format": "bin",
+      "bytes": 3888,
+      "hash": "acfad2afb5ba4d44fe9a1785e52ce754737da307362c1ced586f8c93760926eb"
+    },
+    {
+      "id": "probe-coeffs-night",
+      "path": "probes/coeffs-night.bin",
+      "type": "probe-coefficients",
+      "format": "bin",
+      "bytes": 3888,
+      "hash": "7cfe0c47f90368103c43ff0d5a37fe42e0522fabfb85f58253350ca50185aa8d"
+    }
+  ],
+  "lighting": {
+    "static": {
+      "variants": [
+        {
+          "id": "day",
+          "bakedTexture": "room-day"
+        },
+        {
+          "id": "night",
+          "bakedTexture": "room-night"
+        }
+      ],
+      "lightmap": "lightmap",
+      "sources": [
+        {
+          "id": "ceiling-lamp",
+          "channel": "r",
+          "color": [
+            1,
+            0.92,
+            0.78
+          ],
+          "intensity": 1.4,
+          "position": [
+            0,
+            2.3,
+            0
+          ],
+          "radius": 3
+        }
+      ]
+    },
+    "probes": {
+      "format": "sh-l2",
+      "count": 18,
+      "bounds": {
+        "min": [
+          -2.5,
+          0,
+          -2.5
+        ],
+        "max": [
+          2.5,
+          2.4,
+          2.5
+        ]
+      },
+      "maxSampleDistance": 1.344,
+      "positions": "probe-positions",
+      "sourceOrder": [
+        "ceiling-lamp"
+      ],
+      "variants": [
+        {
+          "variantId": "day",
+          "coefficients": "probe-coeffs-day"
+        },
+        {
+          "variantId": "night",
+          "coefficients": "probe-coeffs-night"
+        }
+      ]
+    }
+  },
+  "spawnPoints": [
+    {
+      "id": "main-entrance",
+      "position": [
+        0,
+        0,
+        2.2
+      ],
+      "rotationY": 3.141592653589793,
+      "group": "default",
+      "weight": 1
+    }
+  ],
+  "collision": {
+    "asset": "room",
+    "navPolygons": [
+      {
+        "points": [
+          [
+            -2.3,
+            -2.3
+          ],
+          [
+            2.3,
+            -2.3
+          ],
+          [
+            2.3,
+            2.3
+          ],
+          [
+            -2.3,
+            2.3
+          ]
+        ],
+        "floorY": 0,
+        "ceilingY": 2.4
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "room-ambient",
+      "type": "proximity-audio",
+      "shape": "sphere",
+      "center": [
+        0,
+        1,
+        0
+      ],
+      "radius": 4,
+      "falloff": "linear"
+    }
+  ],
+  "budget": {
+    "triangles": 12,
+    "drawCalls": 1,
+    "textureMemoryBytes": 823296,
+    "probeCount": 18,
+    "probeDataBytes": 7992
+  }
+}

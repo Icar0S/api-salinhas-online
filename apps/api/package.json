@@ -2,9 +2,16 @@
   "name": "@map-registry/api",
   "private": true,
   "version": "0.1.0",
-  "description": "API HTTP do Map Registry (GET /maps, /maps/:id, /maps/:id/:version, assets estáticos). Especificação: docs/API.md. Implementação pendente (Fatia 1/5 do PLAN.md).",
+  "description": "API HTTP do Map Registry (GET /maps, /maps/:id, /maps/:id/:version, assets estáticos). Especificação: docs/API.md.",
   "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js"
+  },
   "dependencies": {
-    "@map-registry/schema": "workspace:*"
+    "@map-registry/schema": "workspace:*",
+    "cors": "^2.8.6",
+    "express": "^4.22.2"
   }
 }

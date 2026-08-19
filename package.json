@@ -9,6 +9,11 @@
   },
   "packageManager": "pnpm@9.0.0",
   "scripts": {
-    "validate": "pnpm --filter @map-registry/schema run validate"
+    "validate": "pnpm --filter @map-registry/schema run validate",
+    "fixture": "pnpm --filter @map-registry/cli run dev-fixture",
+    "dev": "concurrently -n api,viewer -c blue,green \"pnpm --filter @map-registry/api run dev\" \"pnpm --filter @map-registry/viewer run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
   }
 }
