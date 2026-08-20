@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .DS_Store
+content-src/quality-test-room/kenney-furniture-kit/
+content-src/quality-test-room/out/

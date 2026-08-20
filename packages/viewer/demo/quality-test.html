@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Map Registry — teste de qualidade visual</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0c10; font-family: system-ui, sans-serif; }
+      #app { position: relative; width: 100vw; height: 100vh; }
+      #hud {
+        position: absolute; top: 8px; left: 8px; max-width: 420px;
+        font: 12px/1.5 monospace; color: #e6e6e6; background: rgba(0,0,0,0.6);
+        padding: 8px 12px; border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="hud">
+        Sala montada com o Kenney Furniture Kit (CC0) + bake real de Cycles
+        (vertex color, sem luz viva no viewer).<br />
+        <strong>Nao e o formato de mapa oficial ainda</strong> — ver
+        content-src/quality-test-room/README.md.<br />
+        Arraste pra orbitar, scroll pra zoom.
+      </div>
+    </div>
+    <script type="module" src="./quality-test.js"></script>
+  </body>
+</html>

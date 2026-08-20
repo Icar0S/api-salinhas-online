@@ -8,12 +8,14 @@ com um índice.
 ## Estrutura
 
 ```
-apps/api/          API HTTP (GET /maps, /maps/:id, /maps/:id/:version, assets estáticos)
-packages/schema/    JSON Schema do map.json + exemplos de referência
-packages/cli/       map-build (empacotamento) e map-lint (validação)
-packages/viewer/    Renderizador de referência em Three.js, biblioteca embutível
-docs/               Especificação do formato, convenção de Blender, pipeline, viewer, API, qualidade
-PLAN.md             Plano de fatias verticais e riscos
+apps/api/            API HTTP (GET /maps, /maps/:id, /maps/:id/:version, assets estáticos)
+packages/schema/      JSON Schema do map.json + exemplos de referência
+packages/cli/         map-build (empacotamento) e map-lint (validação)
+packages/viewer/      Renderizador de referência em Three.js, biblioteca embutível
+                       + demo/quality-test.html (prova de qualidade visual, ver Status)
+content-src/          Fontes de conteúdo que não são o formato oficial ainda (scripts Blender)
+docs/                 Especificação do formato, convenção de Blender, pipeline, viewer, API, qualidade
+PLAN.md               Plano de fatias verticais e riscos
 ```
 
 ## Status
@@ -35,6 +37,16 @@ avaliados na direção da luz + termo ambiente uniforme), **não renderizados no
 manifesto e o layout binário dos probes são exatamente os que o pipeline real vai produzir — API e
 viewer não mudam quando isso virar bake de verdade. Ver o cabeçalho do script para detalhes.
 
+**Sobre `packages/viewer/demo/quality-test.html`:** depois disso, instalamos o Blender (via `winget`)
+só pra responder uma pergunta separada — dá pra chegar na qualidade visual do `my-room-in-3d`/
+`bruno-simon.com`? A resposta ficou sim: uma sala montada com o
+[Kenney Furniture Kit](https://kenney.nl/assets/furniture-kit) (CC0) + bake real de Cycles (GI, sombra
+suave, luz de acento), assado em vertex color e renderizado no navegador **sem nenhuma luz viva no
+viewer**. Isto **não é o formato de mapa oficial ainda** — o schema assume textura assada, não vertex
+color, e o bake foi um script solto, não o `map-build` real. Ver
+[`content-src/quality-test-room/README.md`](content-src/quality-test-room/README.md) para o que falta
+pra isso virar pipeline de verdade.
+
 ## Como rodar localmente
 
 Pré-requisitos: Node ≥ 20, [pnpm](https://pnpm.io) 9.
@@ -46,10 +58,14 @@ pnpm run fixture   # (re)gera content/office-cubebox/0.1.0 — só precisa rodar
 pnpm run dev       # sobe a API (porta 4000) e a demo do viewer (porta 5173) juntas
 ```
 
-Com `pnpm run dev` rodando, abra **http://localhost:5173** — a sala carrega com um cubo dinâmico se
-movendo, iluminado pelos probes de SH. Teclas na demo: `N` alterna dia/noite, `P` liga/desliga o overlay
-de debug (probes coloridos pela irradiância + spawn points). `pnpm run validate` continua sendo o jeito
-rápido de checar só o schema sem subir servidor nenhum.
+Com `pnpm run dev` rodando, tem duas demos:
+
+- **http://localhost:5173** — a sala do pipeline real (Fatia 1: manifesto vindo da API, probes de SH,
+  cubo dinâmico se movendo). Teclas: `N` alterna dia/noite, `P` liga/desliga o overlay de debug.
+- **http://localhost:5173/quality-test.html** — a sala montada com o Kenney Furniture Kit + bake real de
+  Cycles (ver nota acima). Arraste pra orbitar, scroll pra zoom.
+
+`pnpm run validate` continua sendo o jeito rápido de checar só o schema sem subir servidor nenhum.
 
 ## Documentação
 
