@@ -257,6 +257,26 @@ for room in CONFIG["layout"]:
            min(ys) < room["y"] - margin or max(ys) > room["y"] + room["d"] + margin:
             print(f"WARN_OOB room={room['id']} obj={mesh_child.name} x=[{min(xs):.2f},{max(xs):.2f}] y=[{min(ys):.2f},{max(ys):.2f}] room_bounds=[{room['x']},{room['x']+room['w']}]x[{room['y']},{room['y']+room['d']}]")
 
+# --- chao continuo por baixo do escritorio inteiro -------------------------
+# Sem isso cada sala fica um bloco isolado flutuando no vazio — nada conecta
+# uma porta a outra. O chao cobre a caixa delimitadora de todas as salas
+# (com margem) e fica um pouco abaixo do piso das salas (evita z-fighting).
+_xs = [r["x"] for r in CONFIG["layout"]] + [r["x"] + r["w"] for r in CONFIG["layout"]]
+_ys = [r["y"] for r in CONFIG["layout"]] + [r["y"] + r["d"] for r in CONFIG["layout"]]
+_margin = 3.0
+gx0, gx1 = min(_xs) - _margin, max(_xs) + _margin
+gy0, gy1 = min(_ys) - _margin, max(_ys) + _margin
+bpy.ops.mesh.primitive_plane_add(size=1, location=((gx0 + gx1) / 2, (gy0 + gy1) / 2, -0.02))
+ground = bpy.context.active_object
+ground.name = "ground"
+ground.scale = ((gx1 - gx0) / 2, (gy1 - gy0) / 2, 1)
+ground_mat = bpy.data.materials.new("GroundColor")
+ground_mat.use_nodes = True
+ground_bsdf = ground_mat.node_tree.nodes.get("Principled BSDF")
+if ground_bsdf:
+    ground_bsdf.inputs["Base Color"].default_value = (*CONFIG["groundColor"][:3], 1.0)
+ground.data.materials.append(ground_mat)
+
 # --- escala global (kit em ~meia escala) ----------------------------------
 root = bpy.data.objects.new("Root", None)
 scene.collection.objects.link(root)
@@ -280,6 +300,17 @@ def apply_palette():
                 bsdf.inputs["Base Color"].default_value = rgba
 
 apply_palette()
+
+# Salva um .blend com a geometria e os materiais de verdade (nao o resultado
+# achatado do bake) — e o arquivo pra abrir no Blender normal (GUI, nao
+# --background) e editar visualmente: selecionar mobilia e arrastar, olhar
+# de qualquer angulo, adicionar pecas novas do kit à mão. Editar aqui NAO
+# alimenta de volta o office.json — é edição manual avulsa. Pra mudanças
+# estruturais (posição de sala, paleta) o fluxo continua sendo editar
+# office.json e rodar este script de novo, o que sobrescreve este arquivo.
+blend_path = os.path.join(OUT_DIR, "office.blend")
+bpy.ops.wm.save_as_mainfile(filepath=blend_path)
+print(f"SAVED_BLEND {blend_path}")
 
 xs = [r["x"] for r in CONFIG["layout"]] + [r["x"] + r["w"] for r in CONFIG["layout"]]
 ys = [r["y"] for r in CONFIG["layout"]] + [r["y"] + r["d"] for r in CONFIG["layout"]]
@@ -307,7 +338,20 @@ if DO_BAKE:
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (0.05, 0.05, 0.06, 1)
-    bg.inputs[1].default_value = 0.25
+    bg.inputs[1].default_value = 0.6
+
+    # Sol pra iluminar o chao/patio entre as salas — as salas nao tem
+    # janela, entao isso quase nao vaza pra dentro (o teto de cada uma
+    # cobre), mas sem ele a area externa fica praticamente preta (so
+    # sobra o ambient do world, fraco demais pra uma area grande ao ar
+    # livre).
+    sun_data = bpy.data.lights.new("CampusSun", type="SUN")
+    sun_data.energy = 1.6
+    sun_data.angle = math.radians(6)
+    sun_data.color = (1.0, 0.96, 0.88)
+    sun_obj = bpy.data.objects.new("CampusSun", sun_data)
+    sun_obj.rotation_euler = (math.radians(35), math.radians(20), 0)
+    scene.collection.objects.link(sun_obj)
 
     for obj in list(scene.objects):
         if obj.name.startswith("computerScreen") and obj.type == "MESH":

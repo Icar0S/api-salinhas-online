@@ -20,6 +20,7 @@
   },
 
   "wallColor": [0.85, 0.84, 0.81],
+  "groundColor": [0.48, 0.49, 0.52],
 
   "layout": [
     { "id": "office-1",  "type": "desk-bay", "x": 0,    "y": 0,   "w": 3, "d": 3, "door": "south" },

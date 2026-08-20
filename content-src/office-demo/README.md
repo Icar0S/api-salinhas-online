@@ -33,6 +33,45 @@ Duas coisas mudam sem tocar Python:
 Editar `office.json` e rodar `build_office.py -- --bake` de novo é o fluxo
 completo (bake demora, ver tempos abaixo).
 
+## Editar visualmente (abrir no Blender de verdade)
+
+`office.json` é dado (posição, cor) — não dá pra "modelar" nele. Pra
+arrastar móveis com o mouse, ver de qualquer ângulo, ou adicionar peças do
+kit à mão, você abre o **arquivo `.blend` de verdade**, não o JSON:
+
+1. Rode o script **sem** `--bake` primeiro (rápido, sem luz — só quer olhar
+   a geometria) ou **com** `--bake` (mais lento, já com a iluminação real).
+   Os dois salvam `out/office.blend`.
+2. Abra o Blender normal (não `--background`) e dê **File > Open**, ou
+   simplesmente dê duplo-clique em `out/office.blend` no explorador de
+   arquivos (o instalador associa `.blend` ao Blender).
+3. Navegação: botão do meio do mouse arrasta pra orbitar, scroll pra zoom,
+   Shift+meio pra pan. Clique num objeto pra selecionar, `G` pra mover,
+   `R` pra rotacionar, `S` pra escalar.
+4. Cada móvel é um **Empty** chamado `placer_<nome>.glb` com a malha de
+   verdade como filho — selecione e mova o *placer*, não a malha, senão a
+   posição relativa se perde.
+
+**Importante:** editar no Blender é uma edição avulsa, manual — não
+alimenta `office.json` de volta. Se você mover uma mesa no Blender e depois
+editar `office.json` e rodar o script de novo, o `office.blend` é
+regenerado do zero e a mudança manual se perde. Os dois fluxos são
+separados de propósito:
+
+- **Mudança estrutural** (posição/tamanho de sala, cor da paleta, sala
+  nova) → editar `office.json`, rodar o script. Reproduzível, documentado,
+  seguro de repetir.
+- **Ajuste fino visual** (essa cadeira ficou torta, quero um vaso a mais
+  aqui) → abrir o `.blend`, arrastar, exportar manualmente
+  (**File > Export > glTF 2.0**, formato `.glb`) por cima de
+  `packages/viewer/demo/assets/office.glb`. Não roda o script de novo depois
+  disso, ou perde o ajuste.
+
+Se um dia isso crescer, dá pra fazer o script *importar* um `.blend`
+editado à mão em vez de sempre montar do zero — não fiz isso agora porque
+o fluxo teria que decidir o que é "estrutura vinda do JSON" vs "ajuste
+manual preservado", e isso é uma decisão de arquitetura, não só código.
+
 ## O que cada `type` de sala popula
 
 | type | mobília |
@@ -59,6 +98,12 @@ completo (bake demora, ver tempos abaixo).
   ver `WARN_OOB` em `build_office.py`) em vez de vasculhar screenshot por
   screenshot — achou mais 5 casos de móvel encostando/atravessando parede em
   segundos, não minutos.
+- **Salas flutuando no vazio**: cada sala tinha seu próprio piso, mas o
+  espaço *entre* elas (o "pátio") não tinha nada — de cima parecia um
+  arquipélago de caixas soltas, não um escritório acessível. Corrigido com
+  um plano de chão único (`ground`) cobrindo a caixa delimitadora de todas
+  as salas, mais um sol (`CampusSun`) pra iluminar essa área externa — sem
+  ele o chão bakeava quase preto (só sobrava o ambient fraco do world).
 
 ## Reproduzir / editar
 
