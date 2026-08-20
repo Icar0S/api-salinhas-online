@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Map Registry — escritório de exemplo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0c10; font-family: system-ui, sans-serif; }
+      #app { position: relative; width: 100vw; height: 100vh; }
+      #hud {
+        position: absolute; top: 8px; left: 8px; max-width: 460px;
+        font: 12px/1.5 monospace; color: #e6e6e6; background: rgba(0,0,0,0.6);
+        padding: 8px 12px; border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="hud">
+        Escritório de exemplo: 12 baias individuais, 2 salas de reunião, war room,
+        cafeteria e lounge — Kenney Furniture Kit (CC0) + bake real de Cycles.<br />
+        Cores e planta baixa vêm de <code>content-src/office-demo/office.json</code>
+        (editável). <strong>Não é o formato de mapa oficial ainda</strong> — ver
+        content-src/office-demo/README.md.<br />
+        Arraste pra orbitar, scroll pra zoom.
+      </div>
+    </div>
+    <script type="module" src="./office.js"></script>
+  </body>
+</html>

@@ -12,7 +12,7 @@ apps/api/            API HTTP (GET /maps, /maps/:id, /maps/:id/:version, assets 
 packages/schema/      JSON Schema do map.json + exemplos de referência
 packages/cli/         map-build (empacotamento) e map-lint (validação)
 packages/viewer/      Renderizador de referência em Three.js, biblioteca embutível
-                       + demo/quality-test.html (prova de qualidade visual, ver Status)
+                       + demo/quality-test.html e demo/office.html (provas de qualidade visual, ver Status)
 content-src/          Fontes de conteúdo que não são o formato oficial ainda (scripts Blender)
 docs/                 Especificação do formato, convenção de Blender, pipeline, viewer, API, qualidade
 PLAN.md               Plano de fatias verticais e riscos
@@ -47,6 +47,16 @@ color, e o bake foi um script solto, não o `map-build` real. Ver
 [`content-src/quality-test-room/README.md`](content-src/quality-test-room/README.md) para o que falta
 pra isso virar pipeline de verdade.
 
+**Sobre `packages/viewer/demo/office.html`:** a mesma técnica aplicada num escritório completo — 12
+baias de mesa individuais, 2 salas de reunião, war room, cafeteria e lounge (17 salas, ~80×30m), o
+exemplo real de mapa que a API serviria pro salinhaonline. Planta baixa e paleta de cores vêm de
+[`content-src/office-demo/office.json`](content-src/office-demo/office.json), editável sem tocar
+Python — mudar a paleta recolore o escritório inteiro de uma vez porque o kit compartilha só 15
+materiais entre as 140 peças. Mesma ressalva do `quality-test-room`: ver
+[`content-src/office-demo/README.md`](content-src/office-demo/README.md) para o que falta pra isso
+virar pipeline de verdade (e os bugs reais de posicionamento que apareceram ao escalar de uma sala
+pra dezessete, documentados lá).
+
 ## Como rodar localmente
 
 Pré-requisitos: Node ≥ 20, [pnpm](https://pnpm.io) 9.
@@ -58,12 +68,14 @@ pnpm run fixture   # (re)gera content/office-cubebox/0.1.0 — só precisa rodar
 pnpm run dev       # sobe a API (porta 4000) e a demo do viewer (porta 5173) juntas
 ```
 
-Com `pnpm run dev` rodando, tem duas demos:
+Com `pnpm run dev` rodando, tem três demos:
 
 - **http://localhost:5173** — a sala do pipeline real (Fatia 1: manifesto vindo da API, probes de SH,
   cubo dinâmico se movendo). Teclas: `N` alterna dia/noite, `P` liga/desliga o overlay de debug.
-- **http://localhost:5173/quality-test.html** — a sala montada com o Kenney Furniture Kit + bake real de
-  Cycles (ver nota acima). Arraste pra orbitar, scroll pra zoom.
+- **http://localhost:5173/quality-test.html** — uma sala montada com o Kenney Furniture Kit + bake real
+  de Cycles (ver nota acima). Arraste pra orbitar, scroll pra zoom.
+- **http://localhost:5173/office.html** — o escritório completo (12 baias, salas de reunião, war room,
+  cafeteria, lounge) na mesma técnica, câmera isométrica de cima. Arraste pra orbitar, scroll pra zoom.
 
 `pnpm run validate` continua sendo o jeito rápido de checar só o schema sem subir servidor nenhum.
 

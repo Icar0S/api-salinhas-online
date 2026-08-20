@@ -1,0 +1,44 @@
+{
+  "_comment": "Arquivo editavel. 'palette' recolore os 15 materiais compartilhados pelo Kenney Furniture Kit (afeta o escritorio inteiro de uma vez). 'layout' e a planta baixa: cada sala tem posicao/tamanho em tiles (1 tile = 1m antes da escala global 2x do build_office.py) e um 'type' que decide qual mobilia entra (ver POPULATORS em build_office.py). Mexer aqui e re-rodar o script e o unico jeito de editar o escritorio sem tocar Python.",
+
+  "palette": {
+    "wood": [0.68, 0.52, 0.36],
+    "woodDark": [0.46, 0.33, 0.22],
+    "metal": [0.72, 0.74, 0.77],
+    "metalDark": [0.28, 0.3, 0.33],
+    "metalMedium": [0.48, 0.5, 0.54],
+    "metalLight": [0.86, 0.88, 0.9],
+    "carpet": [0.42, 0.45, 0.52],
+    "carpetWhite": [0.82, 0.81, 0.78],
+    "carpetBlue": [0.28, 0.4, 0.6],
+    "carpetDarker": [0.32, 0.24, 0.24],
+    "glass": [0.7, 0.83, 0.87, 0.45],
+    "lamp": [1.0, 0.92, 0.72],
+    "plant": [0.22, 0.5, 0.32],
+    "fur": [0.55, 0.42, 0.3],
+    "_defaultMat": [0.75, 0.75, 0.75]
+  },
+
+  "wallColor": [0.85, 0.84, 0.81],
+
+  "layout": [
+    { "id": "office-1",  "type": "desk-bay", "x": 0,    "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-2",  "type": "desk-bay", "x": 4.5,  "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-3",  "type": "desk-bay", "x": 9,    "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-4",  "type": "desk-bay", "x": 13.5, "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-5",  "type": "desk-bay", "x": 18,   "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-6",  "type": "desk-bay", "x": 22.5, "y": 0,   "w": 3, "d": 3, "door": "south" },
+    { "id": "office-7",  "type": "desk-bay", "x": 0,    "y": 4.5, "w": 3, "d": 3, "door": "north" },
+    { "id": "office-8",  "type": "desk-bay", "x": 4.5,  "y": 4.5, "w": 3, "d": 3, "door": "north" },
+    { "id": "office-9",  "type": "desk-bay", "x": 9,    "y": 4.5, "w": 3, "d": 3, "door": "north" },
+    { "id": "office-10", "type": "desk-bay", "x": 13.5, "y": 4.5, "w": 3, "d": 3, "door": "north" },
+    { "id": "office-11", "type": "desk-bay", "x": 18,   "y": 4.5, "w": 3, "d": 3, "door": "north" },
+    { "id": "office-12", "type": "desk-bay", "x": 22.5, "y": 4.5, "w": 3, "d": 3, "door": "north" },
+
+    { "id": "meeting-1", "type": "meeting-room", "x": 28.5, "y": 0,    "w": 4, "d": 4,   "door": "west" },
+    { "id": "meeting-2", "type": "meeting-room", "x": 34,   "y": 0,    "w": 4, "d": 4,   "door": "west" },
+    { "id": "war-room",  "type": "war-room",     "x": 28.5, "y": 5.5,  "w": 5, "d": 5,   "door": "west" },
+    { "id": "cafeteria", "type": "cafeteria",    "x": 35,   "y": 5.5,  "w": 5, "d": 5,   "door": "west" },
+    { "id": "lounge",    "type": "lounge",       "x": 28.5, "y": 11,   "w": 5, "d": 4,   "door": "west" }
+  ]
+}
