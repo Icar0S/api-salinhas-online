@@ -1,6 +1,7 @@
 {
   "_comment": "Paleta editavel, tema 'escritorio de TI/QA' — cinza/branco tecnico, acento azul nas telas. Cada chave e o nome exato do material no .blend original (ver bake_lowpoly.py). Editar aqui e rodar bake_lowpoly.py de novo e o fluxo, igual ao office.json do office-demo.",
 
+  "_shell_comment": "Material = piso interno (amadeirado), Material.001 = paredes/divisorias (cimento queimado), Material.002 = chao externo/grama (area de lazer) — mapeamento descoberto inspecionando os objetos 'room.001', 'room' e 'Plane' no .blend original.",
   "palette": {
     "cabient": [0.85, 0.86, 0.88],
     "cabient.001": [0.25, 0.27, 0.3],
@@ -15,9 +16,9 @@
     "firge door": [0.85, 0.87, 0.88],
     "glass": [0.75, 0.85, 0.9, 0.35],
     "kitchen": [0.88, 0.89, 0.9],
-    "Material": [0.55, 0.56, 0.58],
-    "Material.001": [0.93, 0.94, 0.95],
-    "Material.002": [0.42, 0.44, 0.47],
+    "Material": [0.52, 0.36, 0.22],
+    "Material.001": [0.38, 0.36, 0.33],
+    "Material.002": [0.22, 0.42, 0.18],
     "metal": [0.7, 0.72, 0.75],
     "monitor": [0.08, 0.08, 0.09],
     "separate dark": [0.2, 0.21, 0.23],

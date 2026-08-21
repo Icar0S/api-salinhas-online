@@ -49,19 +49,33 @@ próprio mesmo, não preservar o visual de 2015.
 ## `style.json` — o arquivo editável
 
 Mesma ideia do `office.json` do `office-demo/`: uma paleta mapeando nome de
-material → cor. Tema atual: "escritório de TI/QA" (branco/cinza técnico,
-sofás e monitores em azul). Editar e rodar `bake_lowpoly.py -- --bake` de
-novo é o fluxo — ver `office-demo/README.md` pra como abrir o `.blend`
+material → cor. Tema atual: "escritório de TI/QA aconchegante" — sofás e
+monitores em azul, **piso interno amadeirado** (`Material`), **paredes em
+tom cimento queimado** (`Material.001`), e **chão externo verde** simulando
+grama pra área de lazer (`Material.002` — é o plano grande de 17.4×17.4 que
+se estende além da pegada da sala em si). Esse mapeamento de qual material é
+qual parte da casca (piso/parede/externo) veio de inspecionar os objetos
+`room.001`, `room` e `Plane` no `.blend` original — está documentado como
+comentário no próprio `style.json`. Editar e rodar `bake_lowpoly.py -- --bake`
+de novo é o fluxo — ver `office-demo/README.md` pra como abrir o `.blend`
 salvo (`out/lowpoly-office.blend`) e ajustar visualmente também, mesma
 lógica.
 
-## Escala — ainda não calibrada
+## Escala — sinal misto, ainda não decidido
 
-Uma cadeira em torno de 0.35×0.31×0.685 sugere escala próxima de metros
-reais, mas isso **não foi confirmado contra o tamanho do avatar/personagem
-do salinhaonline**. Antes de usar isto (ou os carros, quando a licença
-deles for confirmada) numa sala/pista de verdade, falta a altura de
-referência do boneco.
+Avatar de referência confirmado: **1.80m**. Checando contra isso, os
+números não batem de forma consistente: uma porta (`door`) tem ~1.02m de
+altura — a metade de uma porta real, sugerindo que o asset inteiro precisa
+de um fator ~2x igual o Kenney Furniture Kit — mas uma cadeira
+(`Circle.000`, ~0.35×0.31×0.685) já está perto do tamanho real de uma
+cadeira, e um 2x deixaria ela alta demais (~1.37m). Ou os objetos deste
+asset não foram modelados numa escala uniforme entre si (comum em cena
+amadora), ou a porta especificamente é que está fora do padrão. Não
+apliquei nenhum fator de escala ainda — o render atual "parece certo" a
+olho porque as proporções *relativas* entre os móveis são consistentes,
+mesmo que a escala *absoluta* não esteja confirmada. Antes de posicionar
+isto ao lado de um avatar de verdade (não só entre si), vale medir mais um
+ou dois objetos (uma mesa, o vão de uma porta) contra os 1.80m.
 
 ## Reproduzir
 
