@@ -16,6 +16,10 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 const hud = document.getElementById("hud");
 const container = document.getElementById("app");
 
+const KNOWN_ASSETS = ["assets/office.glb", "assets/quality-test-room.glb", "assets/low-poly-office-raw.glb"];
+const examplesHtml = () =>
+  "exemplos: " + KNOWN_ASSETS.map((a) => `<a href="preview.html?glb=${a}" style="color:#9cdcfe">${a}</a>`).join(" · ");
+
 const params = new URLSearchParams(location.search);
 const glbUrl = params.get("glb") || "assets/office.glb";
 const vcMode = params.get("vc") || "auto";
@@ -38,6 +42,30 @@ scene.add(dirLight);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 
+function escapeHtml(s) {
+  return String(s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]);
+}
+
+hud.innerHTML = `carregando <code>${escapeHtml(glbUrl)}</code>…<br>${examplesHtml()}`;
+
+// Confere se o arquivo existe ANTES de passar pro GLTFLoader. O servidor
+// de dev do Vite responde 200 OK com o index.html (fallback de SPA) pra
+// QUALQUER caminho que nao bate com um arquivo real — entao checar so o
+// status HTTP nunca detecta um glb faltando. O content-type sim: um .glb
+// de verdade vem como "model/gltf-binary", o fallback vem "text/html".
+fetch(glbUrl, { method: "HEAD" })
+  .then((res) => {
+    const type = res.headers.get("content-type") || "";
+    if (!res.ok || type.includes("text/html")) {
+      throw new Error(`arquivo nao encontrado: ${glbUrl}`);
+    }
+    loadModel();
+  })
+  .catch((err) => {
+    hud.innerHTML = `<b>Falha ao carregar ${escapeHtml(glbUrl)}</b><br>${escapeHtml(err.message)}<br><br>${examplesHtml()}`;
+  });
+
+function loadModel() {
 new GLTFLoader().load(
   glbUrl,
   (gltf) => {
@@ -77,18 +105,20 @@ new GLTFLoader().load(
     controls.update();
 
     hud.innerHTML = [
-      `<code>${glbUrl}</code>`,
+      `<code>${escapeHtml(glbUrl)}</code>`,
       `${totalMeshes} meshes (${vertexColorMeshes} com vertex color)`,
       `bbox: ${size.x.toFixed(1)} × ${size.y.toFixed(1)} × ${size.z.toFixed(1)}`,
       `Arraste pra orbitar, scroll pra zoom.`,
       `?vc=0 força material original · ?ceiling=1 mostra tetos · ?mode=fit|manual muda câmera`,
+      examplesHtml(),
     ].join("<br>");
   },
   undefined,
   (err) => {
-    hud.textContent = `Falha ao carregar ${glbUrl}: ${err.message || err}`;
+    hud.innerHTML = `<b>Falha ao carregar ${glbUrl}</b><br>${err.message || err}<br><br>${examplesHtml()}`;
   }
 );
+}
 
 window.addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight;

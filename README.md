@@ -93,8 +93,11 @@ Com `pnpm run dev` rodando, tem quatro demos:
 - **http://localhost:5173/office.html** — o escritório completo (12 baias, salas de reunião, war room,
   cafeteria, lounge) na mesma técnica, câmera isométrica de cima, chão único conectando tudo. Arraste
   pra orbitar, scroll pra zoom.
-- **http://localhost:5173/preview.html?glb=assets/&lt;arquivo&gt;.glb** — visualizador genérico pra
-  qualquer GLB novo em `content-src/` (ex.: `?glb=assets/low-poly-office-raw.glb`). Parâmetros:
+- **http://localhost:5173/preview.html** — visualizador genérico: abre com `office.glb` por padrão e
+  mostra links clicáveis pros outros GLBs em `packages/viewer/demo/assets/` (ex.:
+  [`?glb=assets/low-poly-office-raw.glb`](http://localhost:5173/preview.html?glb=assets/low-poly-office-raw.glb)
+  pro asset novo do BlendSwap). Se o arquivo não existir, mostra os exemplos em vez de travar com um
+  erro ilegível — não precisa decorar caminho. Parâmetros:
   `&vc=0` força material original em vez de vertex color, `&ceiling=1` mostra tetos (escondidos por
   padrão), `&mode=fit|manual` muda o ângulo de câmera.
 
