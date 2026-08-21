@@ -63,10 +63,14 @@ salas agora ficam sobre um único piso acessível, sem "flutuar" isoladas) — v
 visualmente" nesse README pra como abrir o `.blend` de verdade e mexer com o mouse.
 
 **Sobre `content-src/office-lowpoly/`:** um segundo asset de escritório, baixado do
-[BlendSwap](https://www.blendswap.com/blends/view/81253) — **ainda não integrado a nada**, só
-exportado bruto pra comparar. Licença **CC-BY-SA** (diferente do Kenney, que é CC0) — exige atribuição
-e que derivados sejam publicados sob a mesma licença; vale uma decisão consciente antes de usar em
-produção. Ver [`content-src/office-lowpoly/README.md`](content-src/office-lowpoly/README.md).
+[BlendSwap](https://www.blendswap.com/blends/view/81253) — já era um layout de escritório inteiro (9
+baias com monitor, sofás, sala de reunião, copa, cozinha, banheiros), só faltava cor e luz. Achamos que
+os materiais usavam o node "Diffuse BSDF" do Cycles de 2015 (o glTF moderno só entende "Principled
+BSDF"), por isso saía tudo cinza — reconstruído do zero com uma paleta tema "escritório de TI/QA" em
+[`content-src/office-lowpoly/style.json`](content-src/office-lowpoly/style.json) (editável, mesma ideia
+do `office.json`) e bake real de Cycles. Licença **CC-BY-SA** (diferente do Kenney, que é CC0) — exige
+atribuição e que derivados publicados sejam licenciados igual; vale decisão consciente do produto. Ver
+[`content-src/office-lowpoly/README.md`](content-src/office-lowpoly/README.md).
 
 **Sobre `packages/viewer/demo/preview.html`:** visualizador genérico — aponta pra qualquer GLB em
 `packages/viewer/demo/assets/` via `?glb=`, detecta sozinho se o material é vertex color (bake) ou
@@ -94,10 +98,12 @@ Com `pnpm run dev` rodando, tem quatro demos:
   cafeteria, lounge) na mesma técnica, câmera isométrica de cima, chão único conectando tudo. Arraste
   pra orbitar, scroll pra zoom.
 - **http://localhost:5173/preview.html** — visualizador genérico: abre com `office.glb` por padrão e
-  mostra links clicáveis pros outros GLBs em `packages/viewer/demo/assets/` (ex.:
+  mostra links clicáveis pros outros GLBs em `packages/viewer/demo/assets/`, incluindo
+  [`?glb=assets/lowpoly-office.glb`](http://localhost:5173/preview.html?glb=assets/lowpoly-office.glb)
+  (o BlendSwap já colorido/iluminado) e
   [`?glb=assets/low-poly-office-raw.glb`](http://localhost:5173/preview.html?glb=assets/low-poly-office-raw.glb)
-  pro asset novo do BlendSwap). Se o arquivo não existir, mostra os exemplos em vez de travar com um
-  erro ilegível — não precisa decorar caminho. Parâmetros:
+  (o mesmo antes do tratamento, pra comparar). Se o arquivo não existir, mostra os exemplos em vez de
+  travar com um erro ilegível — não precisa decorar caminho. Parâmetros:
   `&vc=0` força material original em vez de vertex color, `&ceiling=1` mostra tetos (escondidos por
   padrão), `&mode=fit|manual` muda o ângulo de câmera.
 

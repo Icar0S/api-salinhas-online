@@ -16,7 +16,12 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 const hud = document.getElementById("hud");
 const container = document.getElementById("app");
 
-const KNOWN_ASSETS = ["assets/office.glb", "assets/quality-test-room.glb", "assets/low-poly-office-raw.glb"];
+const KNOWN_ASSETS = [
+  "assets/office.glb",
+  "assets/quality-test-room.glb",
+  "assets/lowpoly-office.glb",
+  "assets/low-poly-office-raw.glb",
+];
 const examplesHtml = () =>
   "exemplos: " + KNOWN_ASSETS.map((a) => `<a href="preview.html?glb=${a}" style="color:#9cdcfe">${a}</a>`).join(" · ");
 
