@@ -384,21 +384,6 @@ if DO_BAKE:
     bpy.ops.object.bake(type="COMBINED")
     print("BAKE OK")
 
-    # exportador escolhe COLOR_0 pelo que o material referencia, nao pelo
-    # atributo "ativo pra render" — sem isso ele sintetiza um branco padrao.
-    for obj in mesh_objs:
-        vc_mat = bpy.data.materials.new(f"VC_{obj.name}")
-        vc_mat.use_nodes = True
-        nt = vc_mat.node_tree
-        bsdf = nt.nodes.get("Principled BSDF")
-        vc_node = nt.nodes.new("ShaderNodeVertexColor")
-        vc_node.layer_name = "Bake"
-        nt.links.new(vc_node.outputs["Color"], bsdf.inputs["Base Color"])
-        bsdf.inputs["Roughness"].default_value = 1.0
-        bsdf.inputs["Specular IOR Level"].default_value = 0.0
-        obj.data.materials.clear()
-        obj.data.materials.append(vc_mat)
-
 out_name = "office-baked.glb" if DO_BAKE else "office-preview.glb"
 out_path = os.path.join(OUT_DIR, out_name)
 bpy.ops.export_scene.gltf(
@@ -407,5 +392,6 @@ bpy.ops.export_scene.gltf(
     use_selection=False,
     export_apply=True,
     export_yup=True,
+    export_vertex_color="ACTIVE",
 )
 print(f"EXPORTED {out_path}")

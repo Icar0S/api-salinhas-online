@@ -12,8 +12,11 @@ apps/api/            API HTTP (GET /maps, /maps/:id, /maps/:id/:version, assets 
 packages/schema/      JSON Schema do map.json + exemplos de referência
 packages/cli/         map-build (empacotamento) e map-lint (validação)
 packages/viewer/      Renderizador de referência em Three.js, biblioteca embutível
-                       + demo/quality-test.html e demo/office.html (provas de qualidade visual, ver Status)
-content-src/          Fontes de conteúdo que não são o formato oficial ainda (scripts Blender)
+                       + demo/quality-test.html, demo/office.html (provas de qualidade visual)
+                       + demo/preview.html (visualizador genérico de qualquer GLB, ver Status)
+content-src/          Fontes de conteúdo que não são o formato oficial ainda (scripts Blender):
+                       quality-test-room/, office-demo/ (Kenney, bake próprio), office-lowpoly/
+                       (BlendSwap CC-BY-SA, ainda não integrado)
 docs/                 Especificação do formato, convenção de Blender, pipeline, viewer, API, qualidade
 PLAN.md               Plano de fatias verticais e riscos
 ```
@@ -55,7 +58,20 @@ Python — mudar a paleta recolore o escritório inteiro de uma vez porque o kit
 materiais entre as 140 peças. Mesma ressalva do `quality-test-room`: ver
 [`content-src/office-demo/README.md`](content-src/office-demo/README.md) para o que falta pra isso
 virar pipeline de verdade (e os bugs reais de posicionamento que apareceram ao escalar de uma sala
-pra dezessete, documentados lá).
+pra dezessete, documentados lá). O chão do escritório foi editado à mão no Blender depois (todas as
+salas agora ficam sobre um único piso acessível, sem "flutuar" isoladas) — ver a seção "Editar
+visualmente" nesse README pra como abrir o `.blend` de verdade e mexer com o mouse.
+
+**Sobre `content-src/office-lowpoly/`:** um segundo asset de escritório, baixado do
+[BlendSwap](https://www.blendswap.com/blends/view/81253) — **ainda não integrado a nada**, só
+exportado bruto pra comparar. Licença **CC-BY-SA** (diferente do Kenney, que é CC0) — exige atribuição
+e que derivados sejam publicados sob a mesma licença; vale uma decisão consciente antes de usar em
+produção. Ver [`content-src/office-lowpoly/README.md`](content-src/office-lowpoly/README.md).
+
+**Sobre `packages/viewer/demo/preview.html`:** visualizador genérico — aponta pra qualquer GLB em
+`packages/viewer/demo/assets/` via `?glb=`, detecta sozinho se o material é vertex color (bake) ou
+textura normal. É a ferramenta certa pra olhar qualquer coisa nova que cair em `content-src/` sem
+precisar escrever uma página de demo dedicada pra cada asset.
 
 ## Como rodar localmente
 
@@ -68,14 +84,19 @@ pnpm run fixture   # (re)gera content/office-cubebox/0.1.0 — só precisa rodar
 pnpm run dev       # sobe a API (porta 4000) e a demo do viewer (porta 5173) juntas
 ```
 
-Com `pnpm run dev` rodando, tem três demos:
+Com `pnpm run dev` rodando, tem quatro demos:
 
 - **http://localhost:5173** — a sala do pipeline real (Fatia 1: manifesto vindo da API, probes de SH,
   cubo dinâmico se movendo). Teclas: `N` alterna dia/noite, `P` liga/desliga o overlay de debug.
 - **http://localhost:5173/quality-test.html** — uma sala montada com o Kenney Furniture Kit + bake real
   de Cycles (ver nota acima). Arraste pra orbitar, scroll pra zoom.
 - **http://localhost:5173/office.html** — o escritório completo (12 baias, salas de reunião, war room,
-  cafeteria, lounge) na mesma técnica, câmera isométrica de cima. Arraste pra orbitar, scroll pra zoom.
+  cafeteria, lounge) na mesma técnica, câmera isométrica de cima, chão único conectando tudo. Arraste
+  pra orbitar, scroll pra zoom.
+- **http://localhost:5173/preview.html?glb=assets/&lt;arquivo&gt;.glb** — visualizador genérico pra
+  qualquer GLB novo em `content-src/` (ex.: `?glb=assets/low-poly-office-raw.glb`). Parâmetros:
+  `&vc=0` força material original em vez de vertex color, `&ceiling=1` mostra tetos (escondidos por
+  padrão), `&mode=fit|manual` muda o ângulo de câmera.
 
 `pnpm run validate` continua sendo o jeito rápido de checar só o schema sem subir servidor nenhum.
 

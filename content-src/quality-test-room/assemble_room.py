@@ -418,5 +418,6 @@ bpy.ops.export_scene.gltf(
     use_selection=False,
     export_apply=True,
     export_yup=True,
+    export_vertex_color="ACTIVE",
 )
 print(f"EXPORTED {out_path}")

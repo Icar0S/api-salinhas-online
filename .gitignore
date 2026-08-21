@@ -5,3 +5,14 @@ content-src/quality-test-room/kenney-furniture-kit/
 content-src/quality-test-room/out/
 content-src/office-demo/kenney-furniture-kit/
 content-src/office-demo/out/
+content-src/office-lowpoly/source/
+content-src/office-lowpoly/out/
+content-src/racetrack-demo/source/
+content-src/racetrack-demo/out/
+
+# Assets baixados soltos, licenca nao confirmada ou bloqueada — ver resposta
+# do Claude no chat / README.md para o status de cada um antes de mexer.
+content-src/Office Render/
+content-src/cars/
+content-src/room/
+content-src/low poly office/

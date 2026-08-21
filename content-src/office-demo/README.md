@@ -62,10 +62,15 @@ separados de propósito:
   nova) → editar `office.json`, rodar o script. Reproduzível, documentado,
   seguro de repetir.
 - **Ajuste fino visual** (essa cadeira ficou torta, quero um vaso a mais
-  aqui) → abrir o `.blend`, arrastar, exportar manualmente
-  (**File > Export > glTF 2.0**, formato `.glb`) por cima de
-  `packages/viewer/demo/assets/office.glb`. Não roda o script de novo depois
-  disso, ou perde o ajuste.
+  aqui) → abrir o `.blend`, arrastar, salvar (Ctrl+S), e rodar:
+  ```
+  blender --background --python bake_from_blend.py -- out/office.blend out/office-baked.glb
+  ```
+  Isso assa a iluminação de verdade em cima da geometria editada (o
+  `.blend` salvo por `build_office.py` guarda só a geometria/material, não
+  a luz — ela só existe em memória durante o bake, então um export direto
+  do `.blend` sairia sem luz nenhuma). Depois copie
+  `out/office-baked.glb` pra `packages/viewer/demo/assets/office.glb`.
 
 Se um dia isso crescer, dá pra fazer o script *importar* um `.blend`
 editado à mão em vez de sempre montar do zero — não fiz isso agora porque
@@ -104,6 +109,16 @@ manual preservado", e isso é uma decisão de arquitetura, não só código.
   um plano de chão único (`ground`) cobrindo a caixa delimitadora de todas
   as salas, mais um sol (`CampusSun`) pra iluminar essa área externa — sem
   ele o chão bakeava quase preto (só sobrava o ambient fraco do world).
+- **Vertex color voltando branco depois de reabrir o .blend**: o truque de
+  ligar um node `ShaderNodeVertexColor` na Base Color pra fazer o
+  exportador reconhecer o atributo "Bake" como `COLOR_0` (ver commit
+  anterior) funcionou na sessão original do Blender, mas quebrou de forma
+  silenciosa ao reabrir o `.blend` numa sessão nova (`bake_from_blend.py`)
+  — o exportador sintetizava um `COLOR_0` branco falso e mandava o dado
+  real como `COLOR_1`, que o three.js nem lê. Trocado pelo parâmetro
+  `export_vertex_color="ACTIVE"` do próprio operador de export, que manda
+  o atributo de cor ativo direto, sem depender de detectar node nenhum no
+  grafo do material — mais simples e não tem esse problema de sessão.
 
 ## Reproduzir / editar
 
